@@ -1,0 +1,51 @@
+flowchart LR
+    PER[Personel]
+    FILO[Filo Sorumlusu]
+    YON[Yönetici]
+
+    P1([1.0 Talep Yönetimi])
+    P2([2.0 Onay ve Araç Tahsis])
+    P3([3.0 Görev Teslim ve İade])
+    P4([4.0 Bakım Yönetimi])
+    P5([5.0 Raporlama])
+
+    D1[(D1 Personel)]
+    D2[(D2 Araçlar)]
+    D3[(D3 Talepler)]
+    D4[(D4 Görev Kayıtları)]
+    D5[(D5 Bakım Kayıtları)]
+
+    PER -- "Araç talebi" --> P1
+    D1 -- "Personel bilgisi" --> P1
+    P1 -- "Yeni talep kaydı" --> D3
+
+    D3 -- "Bekleyen talepler" --> P2
+    D1 -- "Ehliyet geçerlilik bilgisi" --> P2
+    D2 -- "Müsait araç bilgisi" --> P2
+    D5 -- "Sonraki bakım km" --> P2
+    P2 -- "Bekleyen talepler listesi" --> FILO
+    FILO -- "Onay/red ve araç tahsisi" --> P2
+    P2 -- "Onay/red ve atanan araç" --> D3
+    P2 -- "Talep onay/red bildirimi, tahsis bilgisi" --> PER
+
+    PER -- "Teslim/iade km bildirimi" --> P3
+    FILO -- "Teslim/iade ve hasar kaydı" --> P3
+    D3 -- "Onaylı talep bilgisi" --> P3
+    P3 -- "Görev km, yakıt, hasar kaydı" --> D4
+    P3 -- "Güncel km ve araç durumu" --> D2
+    P3 -- "Tamamlandı durumu" --> D3
+
+    FILO -- "Bakım kaydı" --> P4
+    D2 -- "Araç güncel km" --> P4
+    P4 -- "Yeni bakım kaydı" --> D5
+    P4 -- "Bakımda/Müsait durumu" --> D2
+    D5 -- "Bakım geçmişi ve eşik bilgisi" --> P4
+    P4 -- "Araç uygunluk ve bakım uyarıları" --> FILO
+
+    YON -- "Rapor filtresi / tarih aralığı" --> P5
+    D1 -- "Departman verisi" --> P5
+    D2 -- "Araç bilgileri" --> P5
+    D3 -- "Talep verileri" --> P5
+    D4 -- "KM ve yakıt verileri" --> P5
+    D5 -- "Bakım maliyetleri" --> P5
+    P5 -- "Aylık filo kullanım ve maliyet raporu" --> YON

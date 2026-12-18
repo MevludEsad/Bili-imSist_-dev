@@ -1,0 +1,63 @@
+erDiagram
+    PERSONEL ||--o{ ARAC_TALEBI : "talep eder"
+    PERSONEL ||--o{ ARAC_TALEBI : "onaylar"
+    ARAC ||--o{ ARAC_TALEBI : "tahsis edilir"
+    ARAC_TALEBI ||--o| GOREV_KAYDI : "sonuclanir"
+    ARAC ||--o{ BAKIM_KAYDI : "bakima girer"
+
+    PERSONEL {
+        int personel_id PK
+        string ad_soyad
+        string departman
+        string ehliyet_no UK
+        date ehliyet_gecerlilik
+        string telefon
+        string eposta UK
+        string rol
+    }
+
+    ARAC {
+        int arac_id PK
+        string plaka UK
+        string marka_model
+        int model_yili
+        string yakit_tipi
+        int guncel_km
+        string durum
+    }
+
+    ARAC_TALEBI {
+        int talep_id PK
+        int personel_id FK
+        int arac_id FK
+        int onaylayan_id FK
+        date cikis_tarihi
+        date donus_tarihi
+        string gidilecek_yer
+        char sehir_disi
+        string amac
+        string durum
+        string red_nedeni
+        timestamp talep_zamani
+    }
+
+    GOREV_KAYDI {
+        int gorev_id PK
+        int talep_id FK
+        int cikis_km
+        int donus_km
+        decimal yakit_tutar
+        timestamp teslim_zamani
+        timestamp iade_zamani
+        string hasar_notu
+    }
+
+    BAKIM_KAYDI {
+        int bakim_id PK
+        int arac_id FK
+        date bakim_tarihi
+        string bakim_turu
+        string aciklama
+        decimal maliyet
+        int sonraki_bakim_km
+    }

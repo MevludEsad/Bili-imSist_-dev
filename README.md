@@ -2,8 +2,8 @@
 
 - **Ders:** Bilişim Sistemleri ve Teknolojileri Bölümü – Sistem Analizi ve Tasarımı Dönem Sonu Ödevi
 - **Kurgusal Kurum:** Toros Enerji ve Saha Hizmetleri A.Ş. (Adana merkezli enerji saha bakım şirketi; 140 çalışan, 28 saha aracı)
-- **Hazırlayan:** *(Öğrenci Adı Soyadı / Numarası)*
-- **Teslim Tarihi:** 25.12.2026
+- **Hazırlayan:** *(Mevlüd Esad BAYRAKLI / 2501022015)*
+- **Teslim Tarihi:** 19.12.2026
 
 ## Sistemin Kısa Tanımı
 Bu proje; saha operasyonlarında kullanılan kurumsal araçların talep, onay, çıkış-dönüş kilometre ve yakıt takibi ile periyodik bakım süreçlerini kâğıt fiş, WhatsApp ve dağınık Excel çizelgelerinden çıkarıp bütünleşik bir veritabanı ve web arayüzüne taşıyan **Kurumsal Araç Filo ve Sefer Yönetim Sistemi**nin sistem analizi, tasarımı, Mermaid diyagramları, Google Stitch ekran istemleri ve SQLite veritabanı uygulamasını içerir.

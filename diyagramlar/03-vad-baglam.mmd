@@ -1,0 +1,17 @@
+flowchart LR
+    Personel[Personel]
+    FiloSorumlusu[Filo Sorumlusu]
+    BakimServisi[Bakım Servisi]
+    Yonetici[Yönetici]
+    S0((0<br/>Kurumsal Araç Filo<br/>ve Sefer Sistemi))
+
+    Personel -- "araç talebi" --> S0
+    S0 -- "talep durumu ve atama bilgisi" --> Personel
+    FiloSorumlusu -- "onay/red kararı ve sefer ataması" --> S0
+    FiloSorumlusu -- "çıkış/dönüş km ve yakıt kaydı" --> S0
+    FiloSorumlusu -- "bakım kaydı bilgisi" --> S0
+    S0 -- "bekleyen talepler ve araç durum listesi" --> FiloSorumlusu
+    BakimServisi -- "bakım işlem bilgisi ve fatura tutarı" --> S0
+    S0 -- "bakım iş emri bilgisi" --> BakimServisi
+    Yonetici -- "rapor filtresi" --> S0
+    S0 -- "aylık kullanım, yakıt ve bakım istisna raporu" --> Yonetici

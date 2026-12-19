@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Tasarım Dosyası - Kurumsal Araç Filo ve Sefer Yönetim Sistemi</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.15;
+      color: #1e293b;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+      background: #ffffff;
+    }
+    h1 { color: #1e3a8a; border-bottom: 2px solid #1e3a8a; padding-bottom: 6px; font-size: 18pt; }
+    h2 { color: #1e3a8a; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 24px; font-size: 14pt; page-break-after: avoid; }
+    h3, h4 { color: #0f172a; margin-top: 16px; page-break-after: avoid; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 9.5pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+    pre, code { font-family: Consolas, monospace; font-size: 9pt; background: #f8fafc; }
+    pre { padding: 10px; border: 1px solid #e2e8f0; border-radius: 4px; overflow-x: auto; }
+    blockquote { border-left: 4px solid #d97706; background: #fffbeb; padding: 8px 12px; margin: 10px 0; }
+    .mermaid { margin: 14px 0; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; text-align: center; page-break-inside: avoid; }
+    .print-bar { background: #1e3a8a; color: #fff; padding: 10px 14px; border-radius: 6px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .print-bar button { background: #d97706; color: #fff; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 600; }
+    @media print { .print-bar { display: none; } body { padding: 0; } }
+  </style>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>PDF Çıktısı:</strong> Tüm diyagramlar yüklendikten sonra <em>PDF Olarak Yazdır</em> butonuna tıklayın (A4).</span>
+    <button onclick="window.print()">PDF Olarak Yazdır</button>
+  </div>
+
+  <h1>SİSTEM TASARIM DOSYASI</h1>
+  <p><strong>Toros Enerji ve Saha Hizmetleri A.Ş. — Kurumsal Araç Filo ve Sefer Yönetim Sistemi (KAFSYS)</strong></p>
+
+  <h2>1. Kapak ve Görev Dağılımı</h2>
+  <table>
+    <tr><th>Alan</th><th>Bilgi</th></tr>
+    <tr><td>Sistem Adı</td><td>Kurumsal Araç Filo ve Sefer Yönetim Sistemi (KAFSYS)</td></tr>
+    <tr><td>Kurgusal Kurum</td><td>Toros Enerji ve Saha Hizmetleri A.Ş. (Adana; 140 çalışan, 28 saha aracı)</td></tr>
+    <tr><td>Ders / Öğretim Elemanı</td><td>Sistem Analizi ve Tasarımı / Tuncay Sevindik</td></tr>
+    <tr><td>Hazırlayan / Tarih</td><td>Mevlüd Esad BAYRAKLI – 2501022015 / 19.12.2026</td></tr>
+    <tr><td>Kaynak Kitap</td><td>Oya H. Yüregir, <em>Bilişimde Sistem Analizi ve Tasarımı</em></td></tr>
+  </table>
+
+  <h2>2. Yönetici Özeti</h2>
+  <p>Toros Enerji A.Ş. saha operasyonlarında günlük 18–25 araç görevlendirmesi WhatsApp, paylaşılan Excel dosyası ve kâğıt araç çıkış fişleriyle yürütülmektedir. Bu yapı çifte rezervasyon, ehliyet kontrolünün atlanması, bakım kilometresi aşımları ve aylık maliyet raporlarının 3–4 gün sürmesine yol açmaktadır. KAFSYS yalnızca kurumdaki araç talep, onay/red, sefer km/yakıt takibi, bakım kaydı ve departman raporlama sürecini kapsar. ASA sonucu 8,35/10 puanla Özel Web Uygulaması seçilmiş; 6. ayda başabaş noktasına ulaşılmış ve 24 ayda +57.096 TL NŞD hesaplanmıştır.</p>
+
+  <h2>3. Planlama (Aşama 1)</h2>
+  <h3>3.1 Sistem Teklifi (Çizelge 5.1)</h3>
+  <ul>
+    <li><strong>Amaç:</strong> Araç talep, onay, sefer km/yakıt ve bakım süreçlerini merkezi veritabanında yönetmek ve raporlamak.</li>
+    <li><strong>Kapsam İçi:</strong> Talep oluşturma, ehliyet/müsaitlik/bakım kontrolüyle onay/red, sefer dönüş km/yakıt kaydı, bakım kaydı, R-01 raporu.</li>
+    <li><strong>Kapsam Dışı:</strong> Bordro/puantaj, canlı GPS uydu takibi, e-Fatura/ERP muhasebe entegrasyonu, OGS/HGS tahsilatı.</li>
+    <li><strong>Roller:</strong> Personel, Filo Sorumlusu, Yönetici.</li>
+  </ul>
+
+  <h3>3.2 SWOT Analizi</h3>
+  <table>
+    <tr><th>Güçlü Yanlar</th><th>Zayıf Yanlar</th></tr>
+    <tr><td>Hazır iç ağ/sunucu, dijital forma yatkın personel, standart plaka/sicil yapısı.</td><td>Dağınık Excel ve kâğıt fiş arşivi, sınırlı iç geliştirme ekibi, yoğun saha temposu.</td></tr>
+    <tr><th>Fırsatlar</th><th>Tehditler</th></tr>
+    <tr><td>%12–15 yakıt/bakım tasarrufu, modüler web erişimi, gelecekte GPS entegrasyonu.</td><td>WhatsApp alışkanlığından kaynaklı değişime direnç, servis faturası gecikmeleri.</td></tr>
+  </table>
+
+  <h3>3.3 Ağırlıklı Sıralama Analizi (Çizelge 5.3)</h3>
+  <p><em>Gerekçe:</em> İş kurallarına uyum (0,35) ve maliyet (0,25) kurumsal öncelik olduğu için en yüksek ağırlığı almıştır (Toplam = 1,00).</p>
+  <table>
+    <tr><th>Kriter</th><th>Ağırlık</th><th>Hazır Paket</th><th>Özel Web Uygulaması</th><th>Excel İyileştirme</th></tr>
+    <tr><td>1. İş Kurallarına Uyum</td><td>0,35</td><td>7 (2,45)</td><td>9 (3,15)</td><td>3 (1,05)</td></tr>
+    <tr><td>2. Toplam Maliyet</td><td>0,25</td><td>5 (1,25)</td><td>8 (2,00)</td><td>9 (2,25)</td></tr>
+    <tr><td>3. Devreye Alma Süresi</td><td>0,20</td><td>8 (1,60)</td><td>7 (1,40)</td><td>9 (1,80)</td></tr>
+    <tr><td>4. Kullanım/Bakım Esnekliği</td><td>0,20</td><td>6 (1,20)</td><td>9 (1,80)</td><td>4 (0,80)</td></tr>
+    <tr><th>TOPLAM</th><th>1,00</th><th>6,50</th><th>8,35 (Seçildi)</th><th>5,90</th></tr>
+  </table>
+
+  <h3>3.4 Proje Takvimi (01-gantt.mmd)</h3>
+  <div class="mermaid">
+gantt
+    title Kurumsal Araç Filo ve Sefer Sistemi Proje Takvimi (Toplam 8 Saat)
+    dateFormat YYYY-MM-DD HH:mm
+    axisFormat %d.%m %H:%M
+    section Oturum 1 - 18.12.2026
+    Konu onayı ve kurum tanımı          :p1, 2026-12-18 13:00, 30m
+    Sistem teklifi, SWOT, KBF, ASA     :p2, after p1, 90m
+    section Ders Dışı - 4 Saat
+    Simüle görüşme ve anket            :a1, 2026-12-21 13:00, 45m
+    İFAD, VAD, VİD, veri sözlüğü, akış :a2, after a1, 105m
+    Ekran hiyerarşisi ve Stitch istemleri :t1, after a2, 60m
+    SQL CREATE TABLE ve örnek veri     :t2, after t1, 30m
+    section Oturum 2 - 25.12.2026
+    Sorgular, rapor ve testler         :u1, 2026-12-25 13:00, 45m
+    Dosya birleştirme ve kontrol       :u2, after u1, 30m
+    Sunum ve değerlendirme             :u3, after u2, 45m
+  </div>
+
+  <h2>4. Analiz Diyagramları (Aşama 2)</h2>
+  <h3>4.1 İFAD (02-ifad.mmd)</h3>
+  <div class="mermaid">
+flowchart TD
+    F0[Araç Filo ve Sefer Yönetimi]
+    F0 --> F1[1. Talep ve Onay Yönetimi]
+    F0 --> F2[2. Sefer ve Araç Takibi]
+    F0 --> F3[3. Bakım Yönetimi]
+    F0 --> F4[4. Raporlama ve Analiz]
+    F1 --> F1_1[1.1 Araç Talebi Oluşturma]
+    F1 --> F1_2[1.2 Ehliyet ve Müsaitlik Kontrolü]
+    F1 --> F1_3[1.3 Talep Onaylama ve Reddetme]
+    F2 --> F2_1[2.1 Araç ve Sefer Atama]
+    F2 --> F2_2[2.2 Çıkış-Dönüş Km ve Yakıt Kaydı]
+    F3 --> F3_1[3.1 Bakım Kaydı Oluşturma]
+    F3 --> F3_2[3.2 Bakım Eşiği ve Araç Durum Güncelleme]
+    F4 --> F4_1[4.1 Aylık Departman Kullanım Raporu]
+    F4 --> F4_2[4.2 Yakıt ve Bakım İstisna Listesi]
+  </div>
+  <p><em>Karşılanan İhtiyaçlar:</em> İ-01 .. İ-10. Sistem işlevleri 3 düzeyde ayrıştırılmıştır.</p>
+
+  <h3>4.2 Bağlam VAD (03-vad-baglam.mmd)</h3>
+  <div class="mermaid">
+flowchart LR
+    Personel[Personel]
+    FiloSorumlusu[Filo Sorumlusu]
+    BakimServisi[Bakım Servisi]
+    Yonetici[Yönetici]
+    S0((0<br/>Kurumsal Araç Filo<br/>ve Sefer Sistemi))
+    Personel -- "araç talebi" --> S0
+    S0 -- "talep durumu ve atama bilgisi" --> Personel
+    FiloSorumlusu -- "onay/red kararı ve sefer ataması" --> S0
+    FiloSorumlusu -- "çıkış/dönüş km ve yakıt kaydı" --> S0
+    FiloSorumlusu -- "bakım kaydı bilgisi" --> S0
+    S0 -- "bekleyen talepler ve araç durum listesi" --> FiloSorumlusu
+    BakimServisi -- "bakım işlem bilgisi ve fatura tutarı" --> S0
+    S0 -- "bakım iş emri bilgisi" --> BakimServisi
+    Yonetici -- "rapor filtresi" --> S0
+    S0 -- "aylık kullanım, yakıt ve bakım istisna raporu" --> Yonetici
+  </div>
+
+  <h3>4.3 Birinci Düzey VAD (04-vad-duzey1.mmd)</h3>
+  <div class="mermaid">
+flowchart LR
+    Personel[Personel]
+    FiloSorumlusu[Filo Sorumlusu]
+    BakimServisi[Bakım Servisi]
+    Yonetici[Yönetici]
+    P1([1.0 Talep ve Onay Yönetimi])
+    P2([2.0 Sefer ve Araç Takibi])
+    P3([3.0 Bakım Yönetimi])
+    P4([4.0 Raporlama ve İstisna Üretimi])
+    D1[(D1 Personeller)]
+    D2[(D2 Araçlar)]
+    D3[(D3 Araç Talepleri)]
+    D4[(D4 Sefer Kayıtları)]
+    D5[(D5 Bakım Kayıtları)]
+    Personel -- "araç talebi" --> P1
+    P1 -- "talep durumu ve atama bilgisi" --> Personel
+    FiloSorumlusu -- "onay/red kararı ve sefer ataması" --> P1
+    P1 -- "bekleyen talepler ve araç durum listesi" --> FiloSorumlusu
+    D1 -- "personel ve ehliyet bilgisi" --> P1
+    D2 -- "müsait araç ve bakım durumu" --> P1
+    P1 -- "yeni ve güncellenen talep" --> D3
+    P1 -- "onaylı sefer emri" --> P2
+    FiloSorumlusu -- "çıkış/dönüş km ve yakıt kaydı" --> P2
+    D3 -- "onaylı talep bilgisi" --> P2
+    P2 -- "sefer kaydı ve km/yakıt verisi" --> D4
+    P2 -- "güncel araç km ve durumu" --> D2
+    FiloSorumlusu -- "bakım kaydı bilgisi" --> P3
+    BakimServisi -- "bakım işlem bilgisi ve fatura tutarı" --> P3
+    P3 -- "bakım iş emri bilgisi" --> BakimServisi
+    D2 -- "araç km ve son bakım tarihi" --> P3
+    P3 -- "bakım kaydı" --> D5
+    P3 -- "bakım durum güncellemesi" --> D2
+    Yonetici -- "rapor filtresi" --> P4
+    D1 -- "departman ve personel verisi" --> P4
+    D2 -- "araç envanter verisi" --> P4
+    D3 -- "talep istatistikleri" --> P4
+    D4 -- "sefer km ve yakıt verileri" --> P4
+    D5 -- "bakım maliyet ve tarih verileri" --> P4
+    P4 -- "aylık kullanım, yakıt ve bakım istisna raporu" --> Yonetici
+  </div>
+
+  <h3>4.4 Varlık İlişki Diyagramı (05-er-diyagrami.mmd)</h3>
+  <div class="mermaid">
+erDiagram
+    PERSONEL ||--o{ ARAC_TALEBI : "talep_olusturur"
+    PERSONEL ||--o{ ARAC_TALEBI : "onaylar_reddeder"
+    ARAC_TALEBI ||--o| SEFER_KAYDI : "sefere_donusur"
+    ARAC ||--o{ SEFER_KAYDI : "sefer_yapar"
+    ARAC ||--o{ BAKIM_KAYDI : "bakima_girer"
+    PERSONEL {
+        int personel_id PK
+        string sicil_no UK
+        string ad_soyad
+        string departman
+        string ehliyet_sinifi
+        string rol
+        string eposta UK
+        int aktif_mi
+    }
+    ARAC {
+        int arac_id PK
+        string plaka UK
+        string marka_model
+        string yakit_tipi
+        int guncel_km
+        int sonraki_bakim_km
+        string durum
+        date son_bakim_tarihi
+    }
+    ARAC_TALEBI {
+        int talep_id PK
+        int personel_id FK
+        int onaylayan_id FK
+        string gidilecek_yer
+        string amac
+        date baslangic_tarihi
+        date bitis_tarihi
+        string talep_durumu
+        string red_gerekcesi
+        datetime olusturma_zamani
+    }
+    SEFER_KAYDI {
+        int sefer_id PK
+        int talep_id FK
+        int arac_id FK
+        int cikis_km
+        int donus_km
+        decimal yakit_tutar
+        datetime cikis_zamani
+        datetime donus_zamani
+    }
+    BAKIM_KAYDI {
+        int bakim_id PK
+        int arac_id FK
+        string bakim_turu
+        date bakim_tarihi
+        decimal maliyet
+        string aciklama
+    }
+  </div>
+
+  <h3>4.5 Akış Çizelgesi (06-akis-cizelgesi.mmd)</h3>
+  <div class="mermaid">
+flowchart TD
+    A([Başla]) --> B[/Personel, tarih ve araç talebini al/]
+    B --> C{Bitiş tarihi >= Başlangıç tarihi mi?}
+    C -- Hayır --> X1[/Hata: Geçersiz tarih aralığı - Talep reddedilir/] --> Z([Bitir])
+    C -- Evet --> D{Personel aktif ve ehliyet sınıfı B/BE/C uygun mu?}
+    D -- Hayır --> X2[/Uyarı: Ehliyet veya personel yetkisi yetersiz - Reddet/] --> Z
+    D -- Evet --> E{Seçilen tarihlerde müsait araç var mı?}
+    E -- Hayır --> X3[/Uyarı: Uygun araç yok - Talep reddedilir veya bekletilir/] --> Z
+    E -- Evet --> F{Aracın guncel_km < sonraki_bakim_km mi?}
+    F -- Hayır --> X4[/Uyarı: Araç bakıma sevk edilmeli - Başka araç seç/] --> E
+    F -- Evet --> G[Talebi Onaylandi olarak güncelle]
+    G --> H[SEFER_KAYDI oluştur ve ARAC.durum = Gorevde yap]
+    H --> I[/Onay bildirimi ve sefer fişini üret/] --> Z
+  </div>
+
+  <h2>5. Tasarım (Aşama 3)</h2>
+  <h3>5.1 Ekran Hiyerarşi Diyagramı (07-ekran-hiyerarsi.mmd)</h3>
+  <div class="mermaid">
+flowchart TD
+    E01[E-01 Giriş Ekranı] --> E02[E-02 Filo Ana Paneli]
+    E02 --> E03[E-03 Araç Talep Oluşturma]
+    E02 --> E04[E-04 Talep Onay ve Araç Atama]
+    E02 --> E05[E-05 Sefer Dönüş ve Bakım Takibi]
+    E02 --> E06[E-06 Filo Kullanım ve İstisna Raporları]
+  </div>
+  <p>Detaylı tablolar (Veri Sözlüğü, Simüle Görüşme/Anket, Stitch İstemleri, Çapraz Listeler, Normalizasyon, Test Spesifikasyonu ve Yapay Zekâ Beyanı) için aynı klasördeki <code>rapor/sistem-tasarim-dosyasi.md</code> dosyasına bakınız.</p>
+</body>
+</html>

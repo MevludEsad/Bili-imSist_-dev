@@ -1,0 +1,13 @@
+flowchart TD
+    A([Başla]) --> B[/Personel, tarih ve araç talebini al/]
+    B --> C{Bitiş tarihi >= Başlangıç tarihi mi?}
+    C -- Hayır --> X1[/Hata: Geçersiz tarih aralığı - Talep reddedilir/] --> Z([Bitir])
+    C -- Evet --> D{Personel aktif ve ehliyet sınıfı B/BE/C uygun mu?}
+    D -- Hayır --> X2[/Uyarı: Ehliyet veya personel yetkisi yetersiz - Reddet/] --> Z
+    D -- Evet --> E{Seçilen tarihlerde müsait araç var mı?}
+    E -- Hayır --> X3[/Uyarı: Uygun araç yok - Talep reddedilir veya bekletilir/] --> Z
+    E -- Evet --> F{Aracın guncel_km < sonraki_bakim_km mi?}
+    F -- Hayır --> X4[/Uyarı: Araç bakıma sevk edilmeli - Başka araç seç/] --> E
+    F -- Evet --> G[Talebi Onaylandi olarak güncelle]
+    G --> H[SEFER_KAYDI oluştur ve ARAC.durum = Gorevde yap]
+    H --> I[/Onay bildirimi ve sefer fişini üret/] --> Z
